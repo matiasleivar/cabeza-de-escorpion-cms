@@ -64,3 +64,28 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+.rock-photo {
+    background: #fff;
+    padding: 12px;
+    box-shadow: 6px 6px 0 #000;
+    transform: rotate(-1deg);
+}
+
+.rock-photo:nth-child(2n) {
+    transform: rotate(2deg);
+}
+
+.rock-photo:nth-child(3n) {
+    transform: rotate(-3deg);
+}
+
+.rock-photo img {
+    display: block;
+    filter: grayscale(20%);
+}
+
+.rock-photo:hover img {
+    filter: grayscale(0%);
+}
+
