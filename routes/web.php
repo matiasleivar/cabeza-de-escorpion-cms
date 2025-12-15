@@ -62,14 +62,20 @@ Route::middleware(['auth'])
 |--------------------------------------------------------------------------
 */
 
+// 🔹 GALERÍAS PÚBLICAS
+Route::get('/galerias', [PublicGalleryController::class, 'index'])
+    ->name('public.galleries.index');
+
+Route::get('/galerias/{gallery:slug}', [PublicGalleryController::class, 'show'])
+    ->name('public.galleries.show');
+
+/*
+|--------------------------------------------------------------------------
+| RUTA CATCH-ALL (SIEMPRE AL FINAL)
+|--------------------------------------------------------------------------
+*/
 Route::get('/{slug}', [PublicPageController::class, 'show'])
     ->where('slug', '[A-Za-z0-9\-]+')
     ->name('public.page');
 
-// 🔹 GALERÍAS PÚBLICAS
-Route::get('/galerias', [PublicGalleryController::class, 'index'])
-    ->name('galleries.public.index');
-
-Route::get('/galerias/{gallery}', [PublicGalleryController::class, 'show'])
-    ->name('galleries.public.show');
 

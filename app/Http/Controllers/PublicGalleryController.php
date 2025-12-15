@@ -6,6 +6,7 @@ use App\Models\Gallery;
 
 class PublicGalleryController extends Controller
 {
+    // LISTADO DE GALERÍAS
     public function index()
     {
         $galleries = Gallery::latest()->get();
@@ -15,6 +16,7 @@ class PublicGalleryController extends Controller
 
     public function show(Gallery $gallery)
     {
+        // Laravel ya resolvió por slug
         return view('public.galleries.show', compact('gallery'));
     }
 }
